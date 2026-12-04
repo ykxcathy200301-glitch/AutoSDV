@@ -358,14 +358,14 @@
     <tag k="subtype" v="solid"/>
   </way>
   <way id="1205">
-    <nd ref="1203"/>
     <nd ref="1204"/>
+    <nd ref="1203"/>
     <tag k="type" v="line_thin"/>
     <tag k="subtype" v="solid"/>
   </way>
   <way id="1208">
-    <nd ref="1206"/>
     <nd ref="1207"/>
+    <nd ref="1206"/>
     <tag k="type" v="line_thin"/>
     <tag k="subtype" v="solid"/>
   </way>

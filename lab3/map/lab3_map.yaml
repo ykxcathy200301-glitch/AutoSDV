@@ -1,48 +1,30 @@
 lanelet_check:
-  passed: true
+  passed: false
   sim: true
   goal_behind: 1.0
-  lanelet_sha256: de3ce02c9aa22ff8434eb1fa49864a7ca12da7b2d0a92351482385c3a3bbc4c4
+  lanelet_sha256: fdcd69705f8ef7a817dee0e2bd13db7c1959b05440f55660beb30c18b374a928
   results:
   - requirement: loop
-    ok: true
-    value: 10 lanelets, 97.6 m
-    reason: ''
+    ok: false
+    value: 10 of 13 chained
+    reason: 'lanelet 305 has no successor (ends at x -21.24, y -8.33): the next lanelet
+      must start on the same two nodes'
   - requirement: clockwise
-    ok: true
-    value: signed area -640.0 m^2
-    reason: ''
+    ok: null
+    value: ''
+    reason: needs the closed loop
   - requirement: speed limits
     ok: true
-    value: 10-10 km/h
+    value: 1-10 km/h
     reason: ''
   - requirement: start boundary
-    ok: true
-    value: 0.50 m behind the origin
-    reason: ''
+    ok: null
+    value: ''
+    reason: needs the closed loop
   - requirement: sim lap
-    ok: true
-    value: 96.2 m in 121 s sim
-    reason: ''
-  start_hint:
-    s_origin: 73.445
-    off_loop: 0.064
-    lanelet: 246
-    behind: 0.498
-    previous: 199
-    near: true
-    goal_lanelet: 199
-    goal_behind: 1.0
-    heading_deg: -1.73
-    axis: +x
-  sim_lap:
-    ok: true
-    reason: arrived
-    value: 96.2 m in 121 s sim
-    wall_s: 222.4
-    lap_s: 120.8
-    run_dir: ''
-    samples: 8666
-    travel_m: 96.16
-  time: 2026-11-23T08:57:58+0000
-  autosdv: 84a4e735337fc79aa2305bba34bcfa90e9d9c6b5
+    ok: null
+    value: ''
+    reason: 'not run: fix the rows above first'
+  start_hint: null
+  time: 2026-12-16T00:57:14+0800
+  autosdv: 2daac0e8df4d759fe488542a713690dbc86e3fd4+dirty

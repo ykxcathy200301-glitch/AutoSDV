@@ -55,7 +55,7 @@
     post_dense_resample_dt: 0.1              # resample time interval for dense sampling [s]
     post_dense_min_interval_distance: 0.1    # minimum points-interval length for dense sampling [m]
     post_sparse_resample_dt: 0.1             # resample time interval for sparse sampling [s]
-    post_sparse_min_interval_distance: 1.0   # minimum points-interval length for sparse sampling [m]
+    post_sparse_min_interval_distance: 0.5   # minimum points-interval length for sparse sampling [m]
 
     # system
     over_stop_velocity_warn_thr: 1.389       # used to check if the optimization exceeds the input velocity on the stop point

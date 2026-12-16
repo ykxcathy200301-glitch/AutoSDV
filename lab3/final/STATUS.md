@@ -1,6 +1,7 @@
 # Final project (corridor) - status 2026-12-16
 
-Branch `uturn-fix`. Tested in the RC planning simulator only, **not on the car**.
+Branch `final-project`. To go back to the version before today's changes: `git checkout before-uturn-fix`.
+Tested in the RC planning simulator only, **not on the car**.
 
 | Challenge | Sim | Notes |
 |---|---|---|
@@ -93,5 +94,4 @@ Breaking any of these brings back problems we fixed today. Run `full_run.sh` aft
 ## To do
 - [ ] Obstacle on 317 (sim, then car)
 - [ ] Car tests: localization in the U-turn room, parking corners (R 0.65-0.77 m)
-- [ ] Merge `uturn-fix` into `final-project`
 - [ ] Demo mission script, recording, videos, presentation, submission files

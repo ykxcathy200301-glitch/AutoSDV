@@ -15,7 +15,8 @@ go(){ # name x y qz qw
    "{header: {frame_id: map}, goal: {position: {x: $2, y: $3, z: 0.0}, orientation: {z: $4, w: $5}}}" | grep "success=True" >/dev/null || fail "route to $1"
   sleep 2
   ros2 service call /api/operation_mode/change_to_autonomous $API/ChangeOperationMode | grep "success=True" >/dev/null || fail "autonomous for $1"
-  for i in $(seq 1 120); do
+  local end=$((SECONDS + 120))   # wall seconds: each ros2 echo call takes a few s
+  while [ $SECONDS -lt $end ]; do
     [ "$(st)" = "3" ] && { echo "   $(date +%T) arrived"; return; }
     [ "$(mrm)" != "1" ] && fail "emergency stop during $1"
     sleep 1

@@ -20,7 +20,9 @@ S1_END="-16.0 -0.8 0.999 -0.035"      #             lanelet 21, after leaving th
 PARK_WAIT=5                           #             seconds to wait in the bay
 
 S2_START="-21.8 -5.0 -0.707 0.707"    # 2 U-turn:   lanelet 610, corridor, facing south
-S2_END="-21.0 -5.0 0.707 0.707"       #             lanelet 630, same spot, facing north
+S2_END="-21.66 -1.0 0.735 0.678"     #             lanelet 310, facing north (= the speed start). Not on 630:
+                                      #             610 and 630 lie side by side, so a goal there is <1 m
+                                      #             from the start lane and the planner cuts the path before the loop
 
 S3_START="-20.0 24.0 0.047 0.999"     # 3 obstacle: lanelet 317, facing east
 S3_END="-3.0 25.62 0.047 0.999"       #             end of 317 (put the obstacle in between)
@@ -55,7 +57,8 @@ go(){ read x y qz qw <<< "$2"
   sleep 2
   ros2 service call /api/operation_mode/change_to_autonomous $API/ChangeOperationMode \
    | grep "success=True" >/dev/null || fail "autonomous for $1"
-  for i in $(seq 1 $ARRIVE_TIMEOUT); do
+  local end=$((SECONDS + ARRIVE_TIMEOUT))   # wall seconds: each ros2 echo call takes a few s
+  while [ $SECONDS -lt $end ]; do
     [ "$(st)" = "3" ] && { echo "   $(date +%T) arrived"; return; }
     [ "$(mrm)" != "1" ] && fail "emergency stop during $1"
     sleep 1
